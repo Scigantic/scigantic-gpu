@@ -8,7 +8,7 @@ version = "0.1.1"
 description = "Run your own Python script on a GPU in Scigantic's cloud from the terminal, with a per-account spending cap."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "Proprietary. See LICENSE." }
+license = { text = "Proprietary. Evaluation use only. See LICENSE." }
 authors = [{ name = "Scigantic" }]
 keywords = ["gpu", "sagemaker", "scigantic", "cli"]
 classifiers = [
@@ -19,6 +19,7 @@ classifiers = [
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Environment :: Console",
+  "Typing :: Typed",
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
   "Intended Audience :: Developers",
@@ -41,7 +42,7 @@ scigantic-gpu = "scigantic_gpu.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-scigantic_gpu = ["example/*.txt", "example/*.py"]
+scigantic_gpu = ["example/*.txt", "example/*.py", "py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

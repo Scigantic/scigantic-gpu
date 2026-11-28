@@ -5,7 +5,7 @@ No AWS account, no credentials, no cluster to manage. Each run is capped by a
 time limit you set and by a dollar budget on your Scigantic account.
 
 ```
-uv tool install scigantic-gpu            # or: pipx install scigantic-gpu
+uv tool install git+https://github.com/Scigantic/scigantic-gpu   # or: pipx install git+https://github.com/Scigantic/scigantic-gpu
 scigantic-gpu login --email you@lab.edu  # a code lands in your inbox
 scigantic-gpu example                    # writes ./scigantic-gpu-example/train.py
 scigantic-gpu run ./scigantic-gpu-example --max-hours 0.25 --follow
@@ -13,8 +13,11 @@ scigantic-gpu download ft-gpu-...
 ```
 
 `uv` and `pipx` put the command on your PATH in its own environment, which
-is what Homebrew and Debian Pythons require. Plain `pip install scigantic-gpu`
-works inside a virtualenv. The tool has no dependencies.
+is what Homebrew and Debian Pythons require. Plain
+`pip install git+https://github.com/Scigantic/scigantic-gpu` works inside a
+virtualenv. The tool has no dependencies. It is not published on PyPI; the
+`scigantic-gpu` name there is a reserved placeholder with no code in it, so
+install from GitHub as shown. Needs Python 3.10 or newer and git.
 
 You need a Scigantic account for the email you log in with, and GPU access
 turned on for it. Sign up at https://scigantic.com/signup, then write to
@@ -82,6 +85,12 @@ the run is marked Failed.
 | `logout` | forget the saved token |
 
 Set `SCIGANTIC_API_URL` to point at a different API (staging).
+
+## License
+
+Proprietary. Copyright (c) Scigantic. The source is public for evaluation use
+only; redistribution is not permitted without written permission from
+Scigantic. See `LICENSE`.
 
 ## Questions
 
